@@ -12,6 +12,9 @@ from app.config import (
     PUNC_FIX_TEMPERATURE,
     REFINE_TEMPERATURE,
     CHUNKS_CONSOLIDATION_TEMPERATURE,
+    PUNC_FIX_REASONING_EFFORT,
+    REFINE_REASONING_EFFORT,
+    CHUNKS_CONSOLIDATION_REASONING_EFFORT,
     PUNC_FIX_PROMPT_FILE_PATH,
     TRANSCRIBE_PROMPT_FILE_PATH,
     TRANSCRIPT_REFINE_PROMPT_FILE_PATH,
@@ -47,6 +50,7 @@ async def consolidate_chunks_text(
         instructions=chunks_consolidation_instruction,
         input=chunks_text_str,
         temperature=CHUNKS_CONSOLIDATION_TEMPERATURE,
+        reasoning={"effort": CHUNKS_CONSOLIDATION_REASONING_EFFORT},
     )
 
 
@@ -61,6 +65,7 @@ async def fix_punctuation(
         instructions=punc_fix_instruction_prompt,
         input=transcript,
         temperature=PUNC_FIX_TEMPERATURE,
+        reasoning={"effort": PUNC_FIX_REASONING_EFFORT},
     )
 
 
@@ -75,4 +80,5 @@ async def refine_transcript(
         instructions=refine_prompt,
         input=transcript,
         temperature=REFINE_TEMPERATURE,
+        reasoning={"effort": REFINE_REASONING_EFFORT},
     )

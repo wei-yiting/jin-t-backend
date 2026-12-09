@@ -167,7 +167,7 @@ LangSmith traces showed ~25% of raw transcripts had quality issues (missing punc
 |---|---|---|
 | 1. Deterministic code | Simplified→Traditional conversion (`zhconv`), 中英 spacing insertion, empty-markdown-fence normalization | **Always**, per chunk |
 | 2. Rule-based quality gate | Punctuation health heuristics (ending punctuation, semantic-units-per-punctuation ratio, short-text exemption) | Always, on the full transcript (`standard` mode) |
-| 3. Conditional LLM repair | `gpt-4.1-nano` punctuation fix / refinement, temperature 0 | **Only when the gate fails** (or in `refined` mode) |
+| 3. Conditional LLM repair | `gpt-6-luna` punctuation fix / refinement, reasoning effort `none`, temperature 0 | **Only when the gate fails** (or in `refined` mode) |
 
 The consolidated transcript flows through these tiers as follows — the LLM boxes only run when the mode (or the quality gate) demands them:
 
@@ -245,7 +245,7 @@ Every stage is a named LangSmith run: `LLM1_Transcribe`, `LLM2_Consolidate_Chunk
 | API | FastAPI (async), Pydantic v2 |
 | Task streaming | Redis Streams (`XADD` / blocking `XREAD`), long-polling with cursor |
 | Audio | ffmpeg (slicing, duration probe with decode fallback) |
-| LLM | OpenAI `gpt-4o-mini-transcribe` + `gpt-4.1-nano` (repair/consolidation, temp 0) |
+| LLM | OpenAI `gpt-4o-mini-transcribe` + `gpt-6-luna` (repair/consolidation, reasoning effort `none`, temp 0) |
 | Resilience | `tenacity` retries (exponential backoff on connection/rate-limit errors), worker semaphore |
 | Observability | LangSmith (`@traceable`, `wrap_openai`, run-tree metadata) |
 | Storage | Cloudflare R2 (consent-gated audio capture) |
