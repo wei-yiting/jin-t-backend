@@ -1,10 +1,18 @@
 import os
+from typing import Final
 
 # Model names
 TRANSCRIBE_MODEL_NAME = "gpt-4o-mini-transcribe"
-PUNC_FIX_MODEL_NAME = "gpt-4.1-nano"
-REFINE_MODEL_NAME = "gpt-4.1-nano"
-CHUNKS_CONSOLIDATION_MODEL_NAME = "gpt-4.1-nano"
+PUNC_FIX_MODEL_NAME = "gpt-6-luna"
+REFINE_MODEL_NAME = "gpt-6-luna"
+CHUNKS_CONSOLIDATION_MODEL_NAME = "gpt-6-luna"
+
+# gpt-6-luna is a reasoning model that defaults to "medium" effort, and the API
+# rejects `temperature` unless effort is "none". "none" also keeps the latency
+# profile of the non-reasoning gpt-4.1-nano these roles were tuned on.
+PUNC_FIX_REASONING_EFFORT: Final = "none"
+REFINE_REASONING_EFFORT: Final = "none"
+CHUNKS_CONSOLIDATION_REASONING_EFFORT: Final = "none"
 
 # Model temperatures
 PUNC_FIX_TEMPERATURE = 0.0
